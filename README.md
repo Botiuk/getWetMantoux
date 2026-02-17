@@ -8,8 +8,6 @@ Test with: RSpec, Capybara, factory_bot_rails and faker.
 
 Code style checking: RuboCop and his special cops.
 
-Deployed on: https://getwetmantoux.onrender.com/ (free instance will spin down with inactivity, which can delay requests by 50 seconds or more).
-
 My native language is Ukrainian and this is a single language on app. But all interface text was made with I18n and easy to change with translating locale file.
 
 "Get wet Mantoux!" - is the unofficial slogan of Ukrainian doctors, who fight with beliefs and myths about treatment and promote evidence-based medicine.
