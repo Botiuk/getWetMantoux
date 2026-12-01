@@ -40,7 +40,8 @@ class SpecialitiesController < ApplicationController
   end
 
   def belonging_doctors
-    @pagy, @doctors = pagy(Doctor.where(speciality_id: params[:id]).where.not(doctor_status: 'fired'), items: 12)
+    @pagy, @doctors = pagy(Doctor.includes(:personal_card, doctor_photo_attachment: :blob)
+                                 .where(speciality_id: params[:id]).where.not(doctor_status: 'fired'), items: 12)
   rescue Pagy::OverflowError
     redirect_to specialities_url(page: 1)
   end

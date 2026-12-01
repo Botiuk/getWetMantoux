@@ -5,7 +5,7 @@ class UsersController < ApplicationController
   load_and_authorize_resource
 
   def index
-    @pagy, @users = pagy(User.all, items: 20)
+    @pagy, @users = pagy(User.includes(:personal_card).all, items: 20)
   rescue Pagy::OverflowError
     redirect_to users_url(page: 1)
   end

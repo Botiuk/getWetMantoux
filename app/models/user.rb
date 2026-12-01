@@ -14,7 +14,7 @@ class User < ApplicationRecord
   has_one :doctor, dependent: nil
   has_many :reviews, dependent: nil
 
-  default_scope { order(:phone) }
+  default_scope { order(role: :desc, phone: :asc) }
 
   def email_required?
     false

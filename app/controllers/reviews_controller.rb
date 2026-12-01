@@ -6,13 +6,14 @@ class ReviewsController < ApplicationController
 
   def index
     if current_user.admin?
-      @pagy, @reviews = pagy(Review.reviews_index_admin, items: 20)
-      @my_reviews = Review.reviews_index_user(current_user.id)
+      @pagy, @reviews = pagy(Review.reviews_index_admin.with_rich_text_recommendation, items: 20)
+      @my_reviews = Review.reviews_index_user(current_user.id).with_rich_text_recommendation
     elsif current_user.doctor_on_contract?
-      @pagy, @reviews = pagy(Review.reviews_index_doctor(current_user.doctor.id), items: 20)
-      @my_reviews = Review.reviews_index_user(current_user.id)
+      @pagy, @reviews = pagy(Review.reviews_index_doctor(current_user.doctor.id).with_rich_text_recommendation,
+                             items: 20)
+      @my_reviews = Review.reviews_index_user(current_user.id).with_rich_text_recommendation
     else
-      @pagy, @reviews = pagy(Review.reviews_index_user(current_user.id), items: 10)
+      @pagy, @reviews = pagy(Review.reviews_index_user(current_user.id).with_rich_text_recommendation, items: 10)
     end
   rescue Pagy::OverflowError
     redirect_to reviews_url(page: 1)
@@ -74,9 +75,15 @@ class ReviewsController < ApplicationController
 
   def medical_card
     if params[:user_id].present? && current_user.doctor_on_contract?
-      @pagy, @reviews = pagy(Review.reviews_medical_card(params[:user_id]), items: 10)
+      @pagy, @reviews = pagy(
+        Review.includes(:doctor,
+                        :speciality).reviews_medical_card(params[:user_id]).with_rich_text_recommendation, items: 10
+      )
     else
-      @pagy, @reviews = pagy(Review.reviews_medical_card(current_user.id), items: 10)
+      @pagy, @reviews = pagy(
+        Review.includes(:doctor,
+                        :speciality).reviews_medical_card(current_user.id).with_rich_text_recommendation, items: 10
+      )
     end
   rescue Pagy::OverflowError
     redirect_to reviews_medical_card_path(page: 1)

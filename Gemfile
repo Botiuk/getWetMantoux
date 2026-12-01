@@ -69,6 +69,10 @@ group :development, :test do
   gem 'factory_bot_rails', '6.4.4'
   # Library for generating fake data
   gem 'faker', '3.5.1'
+
+  # N+1 auto-detection for Rails with zero false positives / false negatives
+  gem 'pg_query', '6.2.5'
+  gem 'prosopite', '2.5.0'
 end
 
 group :development do
