@@ -9,14 +9,13 @@ RSpec.describe 'Specialities' do
       expect(response).to be_successful
     end
 
-    it 'can GET belonging_doctors, speciality has doctor with personal card' do
+    it 'can GET belonging_doctors, speciality has doctor' do
       speciality = create(:speciality)
-      doctor = create(:doctor, speciality: speciality)
-      create(:personal_card, user: doctor.user)
+      doctor = create(:doctor, speciality: speciality, doctor_last_name: 'Doctor')
       get specialities_belonging_doctors_path(id: speciality.id)
       expect(response).to be_successful
       expect(response.body).to include speciality.name
-      expect(response.body).to include doctor.personal_card.last_name
+      expect(response.body).to include doctor.doctor_last_name
     end
 
     it 'can GET belonging_doctors, speciality hasnot doctor' do

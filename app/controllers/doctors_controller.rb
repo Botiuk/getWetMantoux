@@ -31,6 +31,7 @@ class DoctorsController < ApplicationController
 
   def create
     @doctor = Doctor.new(doctor_params)
+    add_doctor_surname
     if @doctor.save
       redirect_to doctors_url, notice: t('notice.create.doctor')
     else
@@ -55,11 +56,19 @@ class DoctorsController < ApplicationController
   end
 
   def doctor_params
-    params.require(:doctor).permit(:user_id, :speciality_id, :doctor_photo, :doctor_info, :doctor_status)
+    params.require(:doctor).permit(:user_id, :speciality_id, :doctor_photo, :doctor_info, :doctor_status,
+                                   :doctor_first_name, :doctor_middle_name, :doctor_last_name)
   end
 
   def my_formhelpers
     @users_role_doctor = User.free_users_with_role_doctor
     @specialities = Speciality.formhelper
+  end
+
+  def add_doctor_surname
+    personal_card = PersonalCard.where(user_id: @doctor.user_id).first
+    @doctor.doctor_first_name = personal_card.first_name
+    @doctor.doctor_middle_name = personal_card.middle_name
+    @doctor.doctor_last_name = personal_card.last_name
   end
 end

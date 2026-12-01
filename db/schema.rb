@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_02_24_201719) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_102206) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -58,6 +58,9 @@ ActiveRecord::Schema[7.2].define(version: 2024_02_24_201719) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "doctor_status", default: 0, null: false
+    t.string "doctor_first_name"
+    t.string "doctor_middle_name"
+    t.string "doctor_last_name"
     t.index ["speciality_id"], name: "index_doctors_on_speciality_id"
     t.index ["user_id"], name: "index_doctors_on_user_id", unique: true
   end

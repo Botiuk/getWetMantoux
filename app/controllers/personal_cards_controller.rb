@@ -49,6 +49,8 @@ class PersonalCardsController < ApplicationController
 
   def update
     if @personal_card.update(personal_card_params)
+      user = User.find(@personal_card.user_id)
+      update_doctor_surname if user.doctor?
       redirect_to personal_card_url(@personal_card), notice: t('notice.update.personal_card')
     else
       render :edit, status: :unprocessable_entity
@@ -65,5 +67,12 @@ class PersonalCardsController < ApplicationController
 
   def personal_card_params
     params.require(:personal_card).permit(:first_name, :middle_name, :last_name, :date_of_birth, :user_id)
+  end
+
+  def update_doctor_surname
+    doctor = Doctor.where(user_id: @personal_card.user_id).first
+    doctor.update(doctor_first_name: @personal_card.first_name,
+                  doctor_middle_name: @personal_card.middle_name,
+                  doctor_last_name: @personal_card.last_name)
   end
 end

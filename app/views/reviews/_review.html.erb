@@ -10,7 +10,7 @@
         <td style="width: 12%;"><%= review.speciality.name %></td>
 
         <td style="width: 20%;">
-            <%= review.doctor.personal_card.last_name %> <%= review.doctor.personal_card.first_name %> <%= review.doctor.personal_card.middle_name %>
+            <%= review.doctor.doctor_last_name %> <%= review.doctor.doctor_first_name %> <%= review.doctor.doctor_middle_name %>
         </td>
 
         <% if current_user.id != review.user_id %>

@@ -60,12 +60,17 @@ when 'development'
     )
   end
 
-  doctor_user_id = User.where(role: 'doctor').pluck(:id)
-  doctor_user_id.each do |user_id|
+  doctor_user_ids = User.where(role: 'doctor').ids
+  doctor_user_personal_cards = PersonalCard.where(user_id: doctor_user_ids).pluck(:user_id, :first_name, :middle_name,
+                                                                                  :last_name)
+  doctor_user_personal_cards.each do |personal_card|
     Doctor.create(
-      user_id: user_id,
+      user_id: personal_card[0],
       speciality_id: rand(1..10),
-      doctor_status: 0
+      doctor_status: 0,
+      doctor_first_name: personal_card[1],
+      doctor_middle_name: personal_card[2],
+      doctor_last_name: personal_card[3]
     )
   end
 

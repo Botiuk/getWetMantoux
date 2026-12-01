@@ -23,9 +23,9 @@
             <% end %>
         </div>
         <h4>
-            <%= @doctor.personal_card.last_name %><br/>
-            <%= @doctor.personal_card.first_name %><br/>
-            <%= @doctor.personal_card.middle_name %>
+            <%= @doctor.doctor_last_name %><br/>
+            <%= @doctor.doctor_first_name %><br/>
+            <%= @doctor.doctor_middle_name %>
         </h4>
         <%= @doctor.doctor_info %>
     </div>
@@ -35,6 +35,7 @@
 
 <% if can? :update, @doctor %>
     <%= link_to t('button.edit'), edit_doctor_path(@doctor), class: "btn btn-outline-success btn-sm" %>
+    <%= link_to t('button.show_personal_card'), personal_card_path(id: @doctor.personal_card.id), class: "btn btn-outline-primary btn-sm" %>
 <% end %>
 
 <% if can? :create, Review %>
